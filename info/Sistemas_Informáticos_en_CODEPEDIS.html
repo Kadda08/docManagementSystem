@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Informe Técnico-Académico · Prácticas Laborales CODEPEDIS Potosí (UATF)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+      --backdrop-scrim: rgba(23, 24, 26, 0.56);
+      --dialog-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      --gold-soft-bg: #f5e6c4;
+      --success-soft-bg: #e3f1ea;
+      --error-soft-bg: #fdebe9;
+      --info-soft-bg: #e5eff3;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Type scale: Narrative */
+      --display-size: clamp(2.15rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+
+      --background: #121417;
+      --surface-container-low: #181b1f;
+      --surface-container: #20242a;
+      --surface-container-high: #2a2f37;
+
+      --on-surface: #f2f0ea;
+      --on-surface-variant: #9ea4ad;
+
+      --outline: #f2f0ea;
+      --outline-variant: #2c313a;
+
+      --primary: #f2f0ea;
+      --on-primary: #121417;
+      --primary-container: #f2b705;
+      --on-primary-container: #121417;
+      --secondary: #7cc4e8;
+      --tertiary: #f2b705;
+      --error: #f06a61;
+      --on-error: #121417;
+
+      --data-1: #7cc4e8;
+      --data-2: #f2b705;
+      --data-3: #5ec294;
+      --data-4: #f08372;
+      --data-context: #474d57;
+
+      --backdrop-scrim: rgba(8, 10, 12, 0.78);
+      --dialog-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      --gold-soft-bg: #2e2612;
+      --success-soft-bg: #152b21;
+      --error-soft-bg: #321817;
+      --info-soft-bg: #152630;
+      --positive: #5ec294;
+      --warning: #f2b705;
+      --focus: #7cc4e8;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.14;
+      color: var(--on-surface);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      max-width: 65ch;
+      margin-top: var(--space-sm);
+    }
+
+    .muted {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Briefing Dossier Bars & Pills */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+
+    /* Header Masthead */
+    .masthead {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--section-rule);
+    }
+
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .theme-toggle:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .masthead-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+    }
+
+    .meta-cell-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .meta-cell-value {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Section Index Navigation */
+    .section-nav {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+    }
+
+    .nav-scroll-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-pill-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .nav-pill-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Cards & Figures */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    /* Badges & Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    .tag-gold {
+      background: var(--gold-soft-bg);
+      color: var(--tertiary);
+    }
+
+    .tag-info {
+      background: var(--info-soft-bg);
+      color: var(--secondary);
+    }
+
+    .tag-success {
+      background: var(--success-soft-bg);
+      color: var(--positive);
+    }
+
+    .tag-error {
+      background: var(--error-soft-bg);
+      color: var(--error);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Section Spacing */
+    .report-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Interactive Diagram & Node Inspector */
+    .diagram-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .diagram-canvas {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .flow-nodes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .flow-node:hover {
+      border-color: var(--secondary);
+    }
+
+    .flow-node.active {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+
+    .inspector-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Certificate Pipeline Simulator */
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .cert-preview-box {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .cert-paper {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .cert-paper.is-blocked {
+      border-left-color: var(--error);
+      background: var(--error-soft-bg);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.925rem;
+    }
+
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr.is-highlighted {
+      background: var(--surface-container);
+    }
+
+    /* Mold Explorer Spreadsheet Preview */
+    .sheet-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+    }
+
+    .sheet-grid th, .sheet-grid td {
+      border: var(--card-border);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+    }
+
+    .sheet-grid th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .sheet-col-highlight {
+      background: var(--gold-soft-bg);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* SDLC Timeline */
+    .sdlc-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .sdlc-step {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Lessons & Constraints Dialog Trigger Cards */
+    .dialog-trigger-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Native Dialog */
+    dialog.briefing-dialog {
+      max-width: 680px;
+      width: calc(100% - 2rem);
+      padding: 0;
+      border: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--dialog-shadow);
+    }
+
+    dialog.briefing-dialog::backdrop {
+      background: var(--backdrop-scrim);
+    }
+
+    .dialog-inner {
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+
+    .dialog-block {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Roadmap Checklist & Inputs */
+    .input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+    }
+
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+
+    .roadmap-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    .roadmap-check {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    .roadmap-item.is-done .roadmap-title {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+
+    /* SVG Diagram Responsive Frame */
+    .svg-frame {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 540px;
+    }
+
+    /* Glossary Accordion / Grid */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .glossary-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Footer */
+    .report-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .signature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .sig-box {
+      border-top: 1px solid var(--outline);
+      padding-top: var(--space-sm);
+    }
+
+    /*adalid*/
+
+    .sig-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap:6px;
+    }
+
+    .sig-logo {
+      display: block;
+      max-height: 200px;
+      width: auto;
+      margin-bottom: -67px;
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    @media (max-width: 820px) {
+      .split-grid,
+      .diagram-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .figure-card,
+      .dialog-inner {
+        padding: var(--space-md);
+      }
+      .nav-scroll-list {
+        flex-direction: column;
+      }
+      .nav-pill-btn {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD HEADER -->
+    <header class="masthead" id="sec-resumen">
+      <div class="masthead-top">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">INFORME TÉCNICO-ACADÉMICO</span>
+          <span class="dossier-meta">UATF · FACULTAD DE CIENCIAS PURAS · INGENIERÍA INFORMÁTICA</span>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Alternar modo claro u oscuro">
+          <i data-lucide="moon" id="theme-icon" aria-hidden="true"></i>
+          <span id="theme-label">Modo oscuro</span>
+        </button>
+      </div>
+
+      <h1 class="title">Ingeniería de software sin costo de licencia para la gestión de discapacidad en CODEPEDIS Potosí</h1>
+      <p class="standfirst">
+        Arquitectura de soluciones desplegadas durante 400 horas académicas de prácticas laborales: integración operativa con SIPRUNPCD, gestor documental en la nube con OCR y automatización de certificaciones y trámites institucionales.
+      </p>
+
+      <div class="masthead-meta-grid">
+        <div>
+          <span class="meta-cell-label">Estudiante / Autor</span>
+          <span class="meta-cell-value">Adalid Portillo Choque</span>
+        </div>
+        <div>
+          <span class="meta-cell-label">Tutor Académico (UATF)</span>
+          <span class="meta-cell-value">Ph. D. Paulino Carvajal Laguna</span>
+        </div>
+        <div>
+          <span class="meta-cell-label">Tutor Institucional (CODEPEDIS)</span>
+          <span class="meta-cell-value">Ing. Joel I. Flores Lopez</span>
+        </div>
+        <div>
+          <span class="meta-cell-label">Periodo y Carga Horaria</span>
+          <span class="meta-cell-value mono">17/08/26 – 31/11/26 · 400 h</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- STRUCTURED NAVIGATION -->
+    <nav class="section-nav" aria-label="Navegación estructurada del informe">
+      <ul class="nav-scroll-list">
+        <li><button type="button" class="nav-pill-btn active" data-target="sec-kpis" onclick="navigateToSection('sec-kpis', this)"><span class="index-num">01</span> Resumen e Impacto</button></li>
+        <li><button type="button" class="nav-pill-btn" data-target="sec-arquitectura" onclick="navigateToSection('sec-arquitectura', this)"><span class="index-num">02</span> Arquitectura Comparada</button></li>
+        <li><button type="button" class="nav-pill-btn" data-target="sec-ocr" onclick="navigateToSection('sec-ocr', this)"><span class="index-num">03</span> Gestor Documental OCR</button></li>
+        <li><button type="button" class="nav-pill-btn" data-target="sec-certificados" onclick="navigateToSection('sec-certificados', this)"><span class="index-num">04</span> Motor Certificados PDF</button></li>
+        <li><button type="button" class="nav-pill-btn" data-target="sec-moldes" onclick="navigateToSection('sec-moldes', this)"><span class="index-num">05</span> 4 Moldes Excel SIPRUNPCD</button></li>
+        <li><button type="button" class="nav-pill-btn" data-target="sec-soporte" onclick="navigateToSection('sec-soporte', this)"><span class="index-num">06</span> Operación TI y Metodología</button></li>
+        <li><button type="button" class="nav-pill-btn" data-target="sec-lecciones" onclick="navigateToSection('sec-lecciones', this)"><span class="index-num">07</span> Restricciones y Lecciones</button></li>
+        <li><button type="button" class="nav-pill-btn" data-target="sec-roadmap" onclick="navigateToSection('sec-roadmap', this)"><span class="index-num">08</span> Hoja de Ruta y Glosario</button></li>
+      </ul>
+    </nav>
+
+    <!-- SECTION 01: KPIs & CONTEXT -->
+    <section class="report-section reveal-section" id="sec-kpis">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · CONTEXTO E IMPACTO</span>
+          <span class="dossier-meta">INDICADORES CLAVE VERIFICADOS · POTOSÍ, 03 DE DICIEMBRE 2026</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <span class="kpi-label">Carga Horaria Cumplida</span>
+          <div class="kpi-value">400 h</div>
+          <p class="muted">Horas académicas presenciales ejecutadas en CODEPEDIS Potosí según malla curricular UATF.</p>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Costo de Licenciamiento</span>
+          <div class="kpi-value">$0 Bs</div>
+          <p class="muted">Soluciones desplegadas sobre servicios gratuitos de Google y herramientas ofimáticas existentes.</p>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Módulos Entregados</span>
+          <div class="kpi-value">2 + 4</div>
+          <p class="muted">Gestor Documental Cloud OCR, Motor de Certificados PDF y 4 moldes automatizados en Excel.</p>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Ciclo de Vida Aplicado</span>
+          <div class="kpi-value">8 Fases</div>
+          <p class="muted">Desde levantamiento de requisitos y pruebas con datos reales hasta capacitación y soporte.</p>
+        </article>
+      </div>
+
+      <div class="split-grid">
+        <div class="figure-card">
+          <h2 class="subhead">Propósito institucional y enfoque de ingeniería</h2>
+          <p style="margin-top: var(--space-sm);">
+            El <strong>Comité Departamental de la Persona con Discapacidad (CODEPEDIS)</strong> en Potosí atiende, registra y certifica a las personas con discapacidad del departamento, gestionando trámites vinculados a su carnet en el registro nacional <strong>SIPRUNPCD</strong> (<em>Sistema de Registro Único Nacional de Personas con Discapacidad</em>).
+          </p>
+          <p style="margin-top: var(--space-sm);">
+            Las prácticas combinaron la operación directa de inserción de nuevos registros (operaciones <code>INSERT</code>) con el diseño e implementación de herramientas de automatización documental que reducen errores de transcripción manual y respetan las restricciones de permisos de la plataforma nacional heredada.
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <span class="index-num">ALCANCE DE ACCESO EN SIPRUNPCD</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Permisos estrictos de inserción</h3>
+          <p class="muted" style="margin-top: var(--space-xs);">
+            A nivel departamental, CODEPEDIS únicamente dispone de privilegios de <strong>inserción de registros nuevos (INSERT)</strong>. Toda corrección, eliminación por revalorización, renovación de vigencia o habilitación de impresión requiere remitir plantillas Excel normalizadas a los administradores nacionales del SIPRUNPCD.
+          </p>
+          <div style="margin-top: var(--space-md); display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+            <span class="tag tag-success">INSERT habilitado</span>
+            <span class="tag tag-error">UPDATE bloqueado localmente</span>
+            <span class="tag tag-error">DELETE bloqueado localmente</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 02: COMPARATIVE ARCHITECTURE TABLE -->
+    <section class="report-section reveal-section" id="sec-arquitectura">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · ARQUITECTURA DE SOFTWARE</span>
+          <span class="dossier-meta">MATRIZ COMPARATIVA DE COMPONENTES Y RESTRICCIONES</span>
+        </div>
+        <div class="btn-row" role="group" aria-label="Filtrar arquitectura por entorno">
+          <button type="button" class="btn btn-secondary is-selected" data-arch="all" onclick="filterArchTable('all', this)">Todos (4)</button>
+          <button type="button" class="btn btn-secondary" data-arch="legacy" onclick="filterArchTable('legacy', this)">Sistema Legado</button>
+          <button type="button" class="btn btn-secondary" data-arch="cloud" onclick="filterArchTable('cloud', this)">Nube Google</button>
+          <button type="button" class="btn btn-secondary" data-arch="office" onclick="filterArchTable('office', this)">Automatización Ofimática</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">Cuatro arquitecturas articuladas alrededor de un sistema nacional heredado</h2>
+      <p class="muted">
+        La tabla contrasta los pilares técnicos implementados u operados durante las 400 horas, destacando el flujo de clave primaria (Carnet de Identidad) y el costo cero de infraestructura.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sistema / Módulo</th>
+              <th>Entorno y Stack</th>
+              <th>Entrada y Clave</th>
+              <th>Lógica de Procesamiento</th>
+              <th>Salida Generada</th>
+              <th>Restricción o Control</th>
+            </tr>
+          </thead>
+          <tbody id="arch-table-body">
+            <tr data-cat="legacy">
+              <td><strong>Registro SIPRUNPCD</strong><br><span class="tag tag-info">Operación Base</span></td>
+              <td>Sistema estatal vigente desde 2009</td>
+              <td class="mono">Usuario - Contraseña</td>
+              <td>Alta directa en base de datos nacional mediante sentencias <code class="mono">INSERT</code></td>
+              <td>Registro oficial para carnetización</td>
+              <td>Solo permite inserción; sin <code class="mono">UPDATE</code> ni <code class="mono">DELETE</code> local</td>
+            </tr>
+            <tr data-cat="cloud">
+              <td><strong>Gestor Documental OCR</strong><br><span class="tag tag-success">Desarrollo Full SDLC</span></td>
+              <td>Servicios gratuitos de Google (Drive, Apps Script / Web App)</td>
+              <td class="mono">Cámara móvil / PC · Palabra clave</td>
+              <td>Autenticación por cuenta compartida autorizada + indexación OCR de texto en imágenes</td>
+              <td>Coincidencias listas para ver, descargar o imprimir</td>
+              <td>Acceso restringido por credenciales compartidas entre personal autorizado</td>
+            </tr>
+            <tr data-cat="office">
+              <td><strong>Motor de Certificaciones</strong><br><span class="tag tag-gold">Excel → Word → PDF</span></td>
+              <td>Exportación Excel SIPRUNPCD + Plantilla Word + PDF</td>
+              <td class="mono">Archivo Excel + CI (Primary Key)</td>
+              <td>Mapeo de variables por columna + condicionales de grado (Grave / Leve) en Word</td>
+              <td>Certificado oficial en formato PDF imprimible</td>
+              <td>Depende de la fecha de corte de descarga del padrón Excel</td>
+            </tr>
+            <tr data-cat="office">
+              <td><strong>4 Moldes Excel Trámites</strong><br><span class="tag tag-gold">Duplicidad / Baja / Renov. / Modif.</span></td>
+              <td>Excel SIPRUNPCD + 4 plantillas normalizadas</td>
+              <td class="mono">CI (Primary Key) + motivo específico</td>
+              <td>Extracción automatizada y reubicación de campos según esquema exigido (<code class="mono">A1</code> vs <code class="mono">X1</code>)</td>
+              <td>Archivo Excel listo para envío a administradores centrales</td>
+              <td>Depende de la fecha de corte de descarga del padrón Excel </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 03: CLOUD DOCUMENT MANAGER WITH OCR -->
+    <section class="report-section reveal-section" id="sec-ocr">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · GESTOR DOCUMENTAL CLOUD</span>
+          <span class="dossier-meta">ECOSISTEMA GRATUITO DE GOOGLE + MOTOR OCR</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Digitalización móvil y búsqueda por contenido con Reconocimiento Óptico de Caracteres</h2>
+      <p>
+        Construido íntegramente sobre servicios gratuitos de Google siguiendo todas las etapas de ingeniería de software, el gestor resuelve la localización inmediata de expedientes físicos mediante captura directa desde celular o computadora y lectura automática de texto interno (OCR).
+      </p>
+
+      <div class="diagram-shell">
+        <div class="diagram-canvas">
+          <div>
+            <span class="index-num">DIAGRAMA INTERACTIVO DE FLUJO DE DATOS · SELECCIONA UNA ETAPA</span>
+            <p class="muted" style="margin-top: var(--space-xs);">Pulsa cada bloque del flujo para inspeccionar su mecánica técnica y explicación funcional.</p>
+          </div>
+
+          <div class="svg-frame" aria-label="Diagrama de flujo del Gestor Documental Cloud">
+            <svg viewBox="0 0 680 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flujo de datos: Enlace Web, Autenticación Google, Carga Móvil o PC, Motor OCR, Buscador y Salida">
+              <defs>
+                <marker id="arrow-ocr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)" />
+                </marker>
+              </defs>
+              <!-- Connectors -->
+              <line x1="125" y1="78" x2="155" y2="78" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-ocr)" />
+              <line x1="275" y1="78" x2="305" y2="78" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-ocr)" />
+              <line x1="425" y1="78" x2="455" y2="78" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-ocr)" />
+              <line x1="560" y1="78" x2="585" y2="78" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-ocr)" />
+
+              <!-- Step 1 -->
+              <rect x="10" y="38" width="115" height="80" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="20" y="60" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">01 · ACCESO</text>
+              <text x="20" y="80" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Enlace Web</text>
+              <text x="20" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Auth Google</text>
+
+              <!-- Step 2 -->
+              <rect x="158" y="38" width="115" height="80" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="168" y="60" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">02 · INGESTA</text>
+              <text x="168" y="80" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Subir Archivo</text>
+              <text x="168" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Cámara / PC</text>
+
+              <!-- Step 3 -->
+              <rect x="308" y="38" width="115" height="80" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="318" y="60" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-primary-container)">03 · NÚCLEO</text>
+              <text x="318" y="80" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-primary-container)">Motor OCR</text>
+              <text x="318" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-primary-container)">Extrae texto</text>
+
+              <!-- Step 4 -->
+              <rect x="458" y="38" width="100" height="80" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="468" y="60" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">04 · CONSULTA</text>
+              <text x="468" y="80" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Buscador</text>
+              <text x="468" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Palabra / letra</text>
+
+              <!-- Step 5 -->
+              <rect x="588" y="38" width="82" height="80" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="596" y="60" font-family="Geist Mono, monospace" font-size="10" fill="var(--positive)">05 · USO</text>
+              <text x="596" y="80" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Salida</text>
+              <text x="596" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Imprimir</text>
+            </svg>
+          </div>
+
+          <div class="flow-nodes" id="ocr-node-buttons">
+            <button type="button" class="flow-node active" data-step="0" onclick="selectOcrStep(0, this)">
+              <span class="index-num">ETAPA 01</span>
+              <strong>Acceso y Autenticación</strong>
+            </button>
+            <button type="button" class="flow-node" data-step="1" onclick="selectOcrStep(1, this)">
+              <span class="index-num">ETAPA 02</span>
+              <strong>Carga Móvil / PC</strong>
+            </button>
+            <button type="button" class="flow-node" data-step="2" onclick="selectOcrStep(2, this)">
+              <span class="index-num">ETAPA 03</span>
+              <strong>Indexación OCR</strong>
+            </button>
+            <button type="button" class="flow-node" data-step="3" onclick="selectOcrStep(3, this)">
+              <span class="index-num">ETAPA 04 • 05</span>
+              <strong>Búsqueda y Salida</strong>
+            </button>
+          </div>
+        </div>
+
+        <div class="inspector-panel" id="ocr-inspector" aria-live="polite">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+            <span class="tag tag-gold" id="ocr-badge">ETAPA 01 · SEGURIDAD Y GRATUIDAD</span>
+            <span class="mono muted" id="ocr-layer-tag">Capa: Acceso Web</span>
+          </div>
+          <h3 class="subhead" id="ocr-title">Ingreso por enlace con cuenta Google autorizada</h3>
+          <p id="ocr-desc">
+            El usuario accede mediante un enlace web directo. Para ingresar debe autenticarse con el correo y contraseña de una cuenta Google compartida exclusivamente entre el personal autorizado de CODEPEDIS.
+          </p>
+          <div class="dialog-block">
+            <span class="meta-cell-label">En lenguaje sencillo</span>
+            <p class="muted" id="ocr-plain">
+              Funciona como una carpeta inteligente privada: solo quienes tienen la llave (correo autorizado) pueden entrar desde cualquier computadora o celular sin pagar servidores externos.
+            </p>
+          </div>
+          <div>
+            <span class="meta-cell-label">Propiedades clave</span>
+            <ul id="ocr-bullets" style="margin: var(--space-xs) 0 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+              <li>Alojamiento 100% gratuito dentro de la infraestructura de Google.</li>
+              <li>Interfaz minimalista pensada para aprendizaje rápido del personal administrativo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: CERTIFICATE AUTOMATION ENGINE -->
+    <section class="report-section reveal-section" id="sec-certificados">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · MOTOR DE CERTIFICACIONES</span>
+          <span class="dossier-meta">PIPELINE EXCEL → WORD CONDICIONAL → PDF IMPRIMIBLE</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Generación automática de certificados de discapacidad con lógica condicional</h2>
+      <p>
+        El motor toma el padrón descargado del SIPRUNPCD, localiza al ciudadano mediante su Carnet de Identidad (<code class="mono">Primary Key</code>), extrae los atributos mapeados por columna hacia una plantilla Word con condicionales de grado y genera un PDF listo para impresión, eliminando errores de tipeo manual.
+      </p>
+
+      <div class="figure-card">
+        <div class="sim-controls">
+          <div class="control-group">
+            <span class="control-label">Simulador · Condicional de Grado</span>
+            <div class="btn-row" role="group" aria-label="Seleccionar grado de discapacidad para simular plantilla Word">
+              <button type="button" class="btn btn-secondary is-selected" id="btn-grado-grave" onclick="setCertSim('grado', 'grave', this)">Discapacidad Grave</button>
+              <button type="button" class="btn btn-secondary" id="btn-grado-leve" onclick="setCertSim('grado', 'leve', this)">Discapacidad Leve</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Simulador · Corte del Registro Excel</span>
+            <div class="btn-row" role="group" aria-label="Seleccionar estado de sincronización con SIPRUNPCD">
+              <button type="button" class="btn btn-secondary is-selected" id="btn-sync-ok" onclick="setCertSim('sync', 'ok', this)">Registro en descarga vigente</button>
+              <button type="button" class="btn btn-secondary" id="btn-sync-lag" onclick="setCertSim('sync', 'lag', this)">Registrado hoy (corte de ayer)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="diagram-shell" style="margin-top: var(--space-lg);">
+          <div class="cert-preview-box">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="index-num">FLUJO DEL MOTOR: EXCEL → LOOKUP CI → WORD → PDF</span>
+              <span class="tag tag-info" id="cert-status-tag">Salida PDF lista</span>
+            </div>
+
+            <div class="svg-frame" aria-label="Pipeline Excel a Word a PDF">
+              <svg viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Secuencia: Padrón Excel SIPRUNPCD, Clave Primaria CI, Plantilla Word con condicionales, Salida PDF">
+                <defs>
+                  <marker id="arrow-cert" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)" />
+                  </marker>
+                </defs>
+                <line x1="130" y1="60" x2="155" y2="60" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-cert)" />
+                <line x1="280" y1="60" x2="305" y2="60" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-cert)" />
+                <line x1="440" y1="60" x2="465" y2="60" stroke="var(--secondary)" stroke-width="2" marker-end="url(#arrow-cert)" />
+
+                <rect x="10" y="22" width="120" height="76" rx="5" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="20" y="45" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">FUENTE</text>
+                <text x="20" y="65" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Excel Padrón</text>
+                <text x="20" y="82" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Export SIPRUNPCD</text>
+
+                <rect x="158" y="22" width="122" height="76" rx="5" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="168" y="45" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">PRIMARY KEY</text>
+                <text x="168" y="65" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Búsqueda CI</text>
+                <text x="168" y="82" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Variables columna</text>
+
+                <rect x="308" y="22" width="132" height="76" rx="5" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="318" y="45" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-primary-container)">CONDICIONAL</text>
+                <text x="318" y="65" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-primary-container)">Molde Word</text>
+                <text x="318" y="82" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-primary-container)">IF Grave / Leve</text>
+
+                <rect x="468" y="22" width="122" height="76" rx="5" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="478" y="45" font-family="Geist Mono, monospace" font-size="10" fill="var(--positive)">SALIDA</text>
+                <text x="478" y="65" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Archivo PDF</text>
+                <text x="478" y="82" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Impresión directa</text>
+              </svg>
+            </div>
+
+            <div class="aside-box" style="border-radius: var(--rounded);">
+              <span class="meta-cell-label">Pseudocódigo de regla condicional en plantilla</span>
+              <pre class="mono" id="cert-pseudocode" style="margin: var(--space-xs) 0 0; font-size: 0.8125rem; white-space: pre-wrap;">SI (registro[CI].grado == "GRAVE") ENTONCES
+  redactar_afirmacion("grado de discapacidad GRAVE vigente")
+SINO
+  redactar_afirmacion("grado de discapacidad LEVE vigente")</pre>
+            </div>
+          </div>
+
+          <div class="cert-paper" id="cert-paper-preview" aria-live="polite">
+            <span class="meta-cell-label" id="cert-preview-header">VISTA PREVIA DE DOCUMENTO GENERADO (PLANTILLA WORD → PDF)</span>
+            <h3 class="subhead" id="cert-preview-title">Certificación de Registro — Grado Grave</h3>
+            <p id="cert-preview-body">
+              Con base en los datos extraídos mediante la clave primaria <strong>CI: [IDENTIFICADOR_CI]</strong> desde la matriz Excel de SIPRUNPCD, la plantilla evalúa la variable de grado y redacta automáticamente la afirmación institucional correspondiente a <strong>discapacidad de grado GRAVE</strong>, consolidando el documento final en PDF listo para firma e impresión directa.
+            </p>
+            <div style="margin-top: var(--space-xs); display: flex; flex-wrap: wrap; gap: var(--space-xs);" id="cert-preview-tags">
+              <span class="tag tag-success">Variables mapeadas por CI</span>
+              <span class="tag tag-info">Formato PDF bloqueado contra edición</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: 4 EXCEL TEMPLATES FOR SIPRUNPCD -->
+    <section class="report-section reveal-section" id="sec-moldes">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 · AUTOMATIZACIÓN DE TRÁMITES</span>
+          <span class="dossier-meta">4 MOLDES DE EXCEL PARA GESTIÓN ANTE ADMINISTRADORES SIPRUNPCD</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Cuatro plantillas automatizadas para superar la restricción de solo-inserción</h2>
+      <p>
+        Dado que CODEPEDIS (PT) no tiene acceso a modificar ni eliminar registros directamente en SIPRUNPCD, cada solicitud administrativa exige generar un archivo Excel con los datos del ciudadano y el motivo del trámite. Debido a que el esquema receptor varía según el caso (pudiendo ubicar el nombre en la columna <code class="mono">A1</code> o en la columna <code class="mono">B1</code>), se construyeron cuatro moldes especializados.
+
+      </p>
+
+      <div class="figure-card">
+        <div class="btn-row" role="tablist" aria-label="Selector de moldes Excel para trámites SIPRUNPCD">
+          <button type="button" role="tab" aria-selected="true" class="btn btn-secondary is-selected" data-mold="duplicidad" onclick="selectMold('duplicidad', this)">01 · Duplicidad</button>
+          <button type="button" role="tab" aria-selected="false" class="btn btn-secondary" data-mold="baja" onclick="selectMold('baja', this)">02 · Baja</button>
+          <button type="button" role="tab" aria-selected="false" class="btn btn-secondary" data-mold="renovacion" onclick="selectMold('renovacion', this)">03 · Renovación</button>
+          <button type="button" role="tab" aria-selected="false" class="btn btn-secondary" data-mold="modificacion" onclick="selectMold('modificacion', this)">04 · Modificación</button>
+        </div>
+
+        <div class="split-grid" style="margin-top: var(--space-lg);" id="mold-detail-panel" aria-live="polite">
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm);">
+              <span class="tag tag-gold" id="mold-tag">MOLDE 01 · HABILITACIÓN DE IMPRESIÓN</span>
+              <span class="tag tag-info" id="mold-op">Acción admin: Habilitar botón Imprimir</span>
+            </div>
+            <h3 class="subhead" id="mold-title">Duplicidad — Recuperación de la opción "Imprimir"</h3>
+            <p id="mold-desc">
+              No se aplica de forma rutinaria, sino únicamente cuando el sistema SIPRUNPCD presenta un fallo y omite la opción "Imprimir" en el registro de la persona. Sin esa acción habilitada solo es posible visualizar la ficha en pantalla, impidiendo emitir el carnet físico.
+            </p>
+            <div class="aside-box" style="border-radius: var(--rounded);">
+              <span class="meta-cell-label">Origen de datos y mapeo</span>
+              <p class="muted" id="mold-mapping" style="margin-top: var(--space-xs);">
+                Extracción automática por Carnet de Identidad (CI) desde el Excel maestro del SIPRUNPCD hacia la plantilla específica de duplicidad para su despacho a los administradores centrales.
+              </p>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+            <span class="meta-cell-label">Esquema estructural del molde Excel generado</span>
+            <div class="table-wrap">
+              <table class="sheet-grid" id="mold-sheet-table">
+                <thead>
+                  <tr id="mold-sheet-head">
+                    <th>Col A1 (CI)</th>
+                    <th>Col B1 (Nombre)</th>
+                    <th>Col C1 (Motivo)</th>
+                    <th>Col F1 (Estado)</th>
+                  </tr>
+                </thead>
+                <tbody id="mold-sheet-body">
+                  <tr>
+                    <td>[CI_CIUDADANO]</td>
+                    <td class="sheet-col-highlight">[NOMBRE_COMPLETO]</td>
+                    <td>DUPLICIDAD · HABILITAR IMPRIMIR</td>
+                    <td>Fallo en botón impresión</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="muted" id="mold-schema-note" style="font-size: 0.8125rem;">
+              Nota estructural: las columnas resaltadas muestran el desplazamiento de campos exigido por el formato receptor de cada trámite.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: IT OPERATIONS, SUPPORT & SDLC METHODOLOGY -->
+    <section class="report-section reveal-section" id="sec-soporte">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">06 · OPERACIÓN TI Y METODOLOGÍA</span>
+          <span class="dossier-meta">INFRAESTRUCTURA, SOPORTE TÉCNICO Y CICLO DE DESARROLLO</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Soporte integral de hardware, redes, sistemas operativos y transferencia de conocimiento</h2>
+      <p>
+        Paralelamente al desarrollo de software, se garantizó la continuidad operativa de las estaciones de trabajo de CODEPEDIS Potosí y se aplicó una metodología incremental de ocho etapas con validación sobre datos reales.
+      </p>
+
+      <div class="card-grid">
+        <article class="figure-card">
+          <div style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <i data-lucide="cpu" aria-hidden="true"></i>
+            <span class="index-num">SOPORTE 01</span>
+          </div>
+          <h3 class="subhead">Mantenimiento de equipos PC</h3>
+          <p class="muted" style="margin-top: var(--space-xs);">
+            Limpieza física preventiva, revisión de hardware y puesta a punto de computadoras de escritorio utilizadas para atención ciudadana y registro en SIPRUNPCD.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <i data-lucide="network" aria-hidden="true"></i>
+            <span class="index-num">SOPORTE 02</span>
+          </div>
+          <h3 class="subhead">Conectividad y redes locales</h3>
+          <p class="muted" style="margin-top: var(--space-xs);">
+            Diagnóstico y solución de fallos de red, conectividad a internet y configuración básica para compartir recursos e impresoras en oficina.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <i data-lucide="hard-drive" aria-hidden="true"></i>
+            <span class="index-num">SOPORTE 03</span>
+          </div>
+          <h3 class="subhead">Sistemas operativos y entorno</h3>
+          <p class="muted" style="margin-top: var(--space-xs);">
+            Actualización y cambio de sistemas operativos, asegurando compatibilidad con los navegadores y suite ofimática requeridos para las automatizaciones.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <i data-lucide="users" aria-hidden="true"></i>
+            <span class="index-num">SOPORTE 04</span>
+          </div>
+          <h3 class="subhead">Instrucción al personal</h3>
+          <p class="muted" style="margin-top: var(--space-xs);">
+            Capacitación práctica al equipo de CODEPEDIS sobre el manejo del Gestor Documental OCR, los moldes de Excel y herramientas propias de la institución.
+          </p>
+        </article>
+      </div>
+
+      <div>
+        <span class="meta-cell-label" style="margin-bottom: var(--space-sm);">Metodología de ingeniería aplicada (8 etapas)</span>
+        <div class="sdlc-strip">
+          <div class="sdlc-step"><span class="index-num">FASE 01</span><strong>Levantamiento</strong><span class="muted">Entrevistas y observación con el personal de CODEPEDIS.</span></div>
+          <div class="sdlc-step"><span class="index-num">FASE 02</span><strong>Requisitos</strong><span class="muted">Identificación de formatos, permisos y flujos reales.</span></div>
+          <div class="sdlc-step"><span class="index-num">FASE 03</span><strong>Diseño</strong><span class="muted">Estructura simple, moldes Excel y esquema en Google.</span></div>
+          <div class="sdlc-step"><span class="index-num">FASE 04</span><strong>Desarrollo</strong><span class="muted">Programación OCR, condicionales Word y mapeos por CI.</span></div>
+          <div class="sdlc-step"><span class="index-num">FASE 05</span><strong>Pruebas</strong><span class="muted">Validación con padrones reales y depuración de fallos.</span></div>
+          <div class="sdlc-step"><span class="index-num">FASE 06</span><strong>Despliegue</strong><span class="muted">Puesta en producción con costo cero en licencias.</span></div>
+          <div class="sdlc-step"><span class="index-num">FASE 07</span><strong>Capacitación</strong><span class="muted">Explicación en lenguaje claro a usuarios no técnicos.</span></div>
+          <div class="sdlc-step"><span class="index-num">FASE 08</span><strong>Soporte</strong><span class="muted">Ajustes posteriores y mantenimiento operativo continuo.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: INTERACTIVE DIALOGS FOR LEGACY CONSTRAINTS & LESSONS LEARNED -->
+    <section class="report-section reveal-section" id="sec-lecciones">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">07 · RESTRICCIONES Y LECCIONES</span>
+          <span class="dossier-meta">CUADROS DE DIÁLOGO INTERACTIVOS · ANÁLISIS DEL SISTEMA LEGADO SIPRUNPCD</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Restricciones del sistema legado SIPRUNPCD (2009) y aprendizajes clave</h2>
+      <p>
+        Cada obstáculo técnico o normativo obligó a diseñar soluciones resilientes adaptadas a la realidad institucional. Selecciona cualquiera de los cuadros para abrir su ficha técnica interactiva completa.
+      </p>
+
+      <div class="card-grid">
+        <article class="dialog-trigger-card">
+          <div>
+            <span class="tag tag-error">RESTRICCIÓN LEGADA · 2009</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">Dependencia de descargas periódicas de Excel</h3>
+            <p class="muted" style="margin-top: var(--space-xs);">
+              Si un ciudadano se registra hoy tras el corte de ayer, no aparece en el padrón local para certificar en el acto.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="openLessonDialog('lag')">
+            <span>Abrir análisis y aprendizaje</span>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </button>
+        </article>
+
+        <article class="dialog-trigger-card">
+          <div>
+            <span class="tag tag-error">CONTROL DE ACCESO</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">Privilegios limitados únicamente a INSERT</h3>
+            <p class="muted" style="margin-top: var(--space-xs);">
+              CODEPEDIS no puede corregir ni dar de baja registros directamente; depende de envíos estructurados a administradores.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="openLessonDialog('rbac')">
+            <span>Abrir análisis y aprendizaje</span>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </button>
+        </article>
+
+        <article class="dialog-trigger-card">
+          <div>
+            <span class="tag tag-gold">HETEROGENEIDAD DE DATOS</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">Desplazamiento de columnas en Excel (A1 vs X1)</h3>
+            <p class="muted" style="margin-top: var(--space-xs);">
+              Cada trámite administrativo exige una ubicación distinta de columnas, impidiendo usar una sola plantilla universal.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="openLessonDialog('schema')">
+            <span>Abrir análisis y aprendizaje</span>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </button>
+        </article>
+
+        <article class="dialog-trigger-card">
+          <div>
+            <span class="tag tag-info">HABILIDADES BLANDAS</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">Comunicación técnica a usuarios no informáticos</h3>
+            <p class="muted" style="margin-top: var(--space-xs);">
+              La adopción de las herramientas dependió de traducir conceptos como OCR, Primary Key y condicionales a un lenguaje cotidiano.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="openLessonDialog('comms')">
+            <span>Abrir análisis y aprendizaje</span>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 08: DIGITAL INNOVATION ROADMAP & GLOSSARY -->
+    <section class="report-section reveal-section" id="sec-roadmap">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">08 · HOJA DE RUTA Y GLOSARIO</span>
+          <span class="dossier-meta">CONTINUIDAD OPERATIVA, RECOMENDACIONES Y REFERENCIA TÉCNICA</span>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="figure-card" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div>
+            <span class="index-num">HOJA DE RUTA DE INNOVACIÓN DIGITAL</span>
+            <h2 class="subhead" style="margin-top: var(--space-xs);">Recomendaciones estratégicas para CODEPEDIS</h2>
+            <p class="muted" style="margin-top: var(--space-xs);">
+              Lista interactiva de seguimiento basada en las recomendaciones finales del informe. El progreso marcado se conserva en el portal.
+            </p>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm);">
+            <span class="tag tag-info" id="roadmap-progress-label">0 de 5 acciones verificadas</span>
+            <button type="button" class="btn btn-secondary" id="roadmap-reset-btn" onclick="resetRoadmapProgress(this)">Reiniciar seguimiento</button>
+          </div>
+
+          <div id="roadmap-list" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+            <label class="roadmap-item" data-id="doc">
+              <input type="checkbox" class="roadmap-check" onchange="toggleRoadmapItem('doc', this.checked)">
+              <div>
+                <strong class="roadmap-title">01 · Manuales de usuario y mantenimiento técnico</strong>
+                <p class="muted" style="font-size: 0.875rem;">Consolidar documentación de las plantillas, condicionales Word y flujo del Gestor Documental para asegurar continuidad tras las prácticas.</p>
+              </div>
+            </label>
+            <label class="roadmap-item" data-id="backup">
+              <input type="checkbox" class="roadmap-check" onchange="toggleRoadmapItem('backup', this.checked)">
+              <div>
+                <strong class="roadmap-title">02 · Política de copias de seguridad periódicas</strong>
+                <p class="muted" style="font-size: 0.875rem;">Mantener respaldos actualizados de los padrones Excel descargados y del repositorio digitalizado en la nube.</p>
+              </div>
+            </label>
+            <label class="roadmap-item" data-id="sync">
+              <input type="checkbox" class="roadmap-check" onchange="toggleRoadmapItem('sync', this.checked)">
+              <div>
+                <strong class="roadmap-title">03 · Gestión de actualización en línea con SIPRUNPCD</strong>
+                <p class="muted" style="font-size: 0.875rem;">Solicitar a los administradores nacionales mecanismos de exportación incremental o consulta inmediata para reducir el desfase diario.</p>
+              </div>
+            </label>
+            <label class="roadmap-item" data-id="sec">
+              <input type="checkbox" class="roadmap-check" onchange="toggleRoadmapItem('sec', this.checked)">
+              <div>
+                <strong class="roadmap-title">04 · Capacitación continua y buenas prácticas de seguridad</strong>
+                <p class="muted" style="font-size: 0.875rem;">Reforzar periódicamente el manejo seguro de contraseñas y cuentas compartidas entre el personal autorizado.</p>
+              </div>
+            </label>
+            <label class="roadmap-item" data-id="scale">
+              <input type="checkbox" class="roadmap-check" onchange="toggleRoadmapItem('scale', this.checked)">
+              <div>
+                <strong class="roadmap-title">05 · Escalamiento funcional del Gestor Documental Cloud</strong>
+                <p class="muted" style="font-size: 0.875rem;">Evaluar la incorporación de filtros por fecha o categoría de trámite según las necesidades operativas futuras de CODEPEDIS.</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="figure-card" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div>
+            <span class="index-num">GLOSARIO DE ACCESIBILIDAD TÉCNICA</span>
+            <h2 class="subhead" style="margin-top: var(--space-xs);">Términos técnicos en lenguaje sencillo</h2>
+            <p class="muted" style="margin-top: var(--space-xs);">
+              Buscador instantáneo para lectores y evaluadores.
+            </p>
+          </div>
+
+          <div class="input-wrap">
+            <label for="glossary-search" class="control-label">Buscar término o concepto</label>
+            <input type="text" id="glossary-search" class="text-input" placeholder="Ej. OCR, Primary key, INSERT, Despliegue…" oninput="filterGlossary(this.value)">
+          </div>
+
+          <div class="glossary-grid" id="glossary-container" style="max-height: 460px; overflow-y: auto; padding-right: var(--space-xs);"></div>
+          <p class="muted" id="glossary-empty" style="display: none;">No se encontraron términos que coincidan con la búsqueda. Prueba con "OCR", "Excel" o "SIPRUNPCD".</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMIC FOOTER & SIGN-OFF -->
+    <footer class="report-footer">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CIERRE ACADÉMICO</span>
+          <span class="dossier-meta">UNIVERSIDAD AUTÓNOMA TOMÁS FRÍAS · CODEPEDIS POTOSÍ · 03 DE DICIEMBRE 2026</span>
+        </div>
+      </div>
+
+      <p class="muted">
+        El presente portal sistematiza fielmente la memoria de actividades e informe formal de prácticas laborales ejecutadas entre el 17/08/2026 y el 31/11/2026 en CODEPEDIS Potosí. <br> Fuentes base: memoria técnica de actividades y documento oficial de informe UATF.
+      </p>
+
+      <div class="sig-wrap">
+        <img src="./firma.png" alt="firma-digital" class="sig-logo">
+        <div class="sig-box">
+          <strong>Adalid Portillo Choque</strong>
+          <div class="muted">Autor · Carrera de Ingeniería Informática (UATF)</div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- INTERACTIVE MODAL DIALOG FOR LESSONS & CONSTRAINTS -->
+  <dialog class="briefing-dialog" id="lesson-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <span class="tag tag-gold" id="dialog-badge">ANÁLISIS TÉCNICO</span>
+          <h3 class="subhead" id="dialog-title" style="margin-top: var(--space-xs);">Título de la restricción</h3>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="closeLessonDialog()" aria-label="Cerrar cuadro de diálogo">
+          <i data-lucide="x" aria-hidden="true"></i>
+          <span>Cerrar</span>
+        </button>
+      </div>
+
+      <div class="dialog-block">
+        <span class="meta-cell-label">1. Contexto y causa raíz</span>
+        <p id="dialog-context"></p>
+      </div>
+
+      <div class="dialog-block">
+        <span class="meta-cell-label">2. Impacto en la operación de CODEPEDIS</span>
+        <p id="dialog-impact"></p>
+      </div>
+
+      <div class="dialog-block">
+        <span class="meta-cell-label">3. Estrategia y solución implementada</span>
+        <p id="dialog-solution"></p>
+      </div>
+
+      <div class="aside-box" style="border-radius: var(--rounded);">
+        <span class="meta-cell-label">4. Aprendizaje de Ingeniería Informática</span>
+        <p id="dialog-learning" style="font-weight: 600; margin-top: var(--space-xs);"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <api-shim></api-shim>
+  <script>
+    // --- Data Store (backtick template literals for safe string handling) ---
+    const ocrStepsData = [
+      {
+        badge: `ETAPA 01 · SEGURIDAD Y GRATUIDAD`,
+        layer: `Capa: Acceso Web`,
+        title: `Ingreso por enlace con cuenta Google autorizada`,
+        desc: `El usuario entra al sistema a través de un enlace web único. Para acceder debe autenticarse mediante correo y contraseña de una cuenta Google compartida exclusivamente entre el personal autorizado de CODEPEDIS.`,
+        plain: `Actúa como una oficina digital con llave compartida: solo el equipo autorizado puede abrir los archivos desde cualquier navegador sin pagar servidores ni licencias.`,
+        bullets: [
+          `Cero costos de hosting o licenciamiento comercial.`,
+          `Control de acceso restringido a personal institucional autorizado.`
+        ]
+      },
+      {
+        badge: `ETAPA 02 · CAPTURA MULTIDISPOSITIVO`,
+        layer: `Capa: Ingesta de Documentos`,
+        title: `Carga directa desde cámara celular o archivos en PC`,
+        desc: `Una vez autenticado, el operador elige subir un documento nuevo. Si accede desde un teléfono móvil puede fotografiar el expediente directamente con la cámara; desde una computadora selecciona el archivo local.`,
+        plain: `No se necesita un escáner costoso: basta tomar una foto nítida con el celular o elegir un archivo de la computadora para archivarlo en segundos.`,
+        bullets: [
+          `Interfaz básica optimizada para captura rápida en ventanilla.`,
+          `Soporte dual para documentos físicos fotografiados y archivos digitales.`
+        ]
+      },
+      {
+        badge: `ETAPA 03 · RECONOCIMIENTO ÓPTICO`,
+        layer: `Capa: Motor OCR Google`,
+        title: `Extracción automática de texto interno mediante OCR`,
+        desc: `Internamente, el sistema aplica Reconocimiento Óptico de Caracteres (OCR) sobre las imágenes o escaneos almacenados, convirtiendo el contenido visual en texto indexable y buscable.`,
+        plain: `Es como si la computadora leyera la foto de una hoja de papel y anotara todas las palabras para encontrarlas después al instante.`,
+        bullets: [
+          `Convierte fotografías e imágenes estáticas en texto localizable.`,
+          `Evita depender únicamente del nombre del archivo para ubicar expedientes.`
+        ]
+      },
+      {
+        badge: `ETAPA 04 · RECUPERACIÓN INMEDIATA`,
+        layer: `Capa: Buscador y Salida`,
+        title: `Búsqueda por palabra o carácter y salida para impresión`,
+        desc: `El usuario digita una palabra, dato parcial o carácter que recuerde en el buscador; el sistema despliega las coincidencias detectadas por el OCR listas para visualizar, descargar o imprimir.`,
+        plain: `Con recordar un nombre, número de carnet o una palabra del documento, el sistema muestra el archivo exacto listo para imprimir.`,
+        bullets: [
+          `Búsqueda flexible desde un solo carácter o palabra clave.`,
+          `Documentos recuperados listos para descarga o impresión directa.`
+        ]
+      }
+    ];
+
+    const moldsData = {
+      duplicidad: {
+        tag: `MOLDE 01 · HABILITACIÓN DE IMPRESIÓN`,
+        op: `Acción admin: Habilitar botón Imprimir`,
+        title: `Duplicidad — Recuperación de la opción "Imprimir"`,
+        desc: `Se genera exclusivamente cuando el sistema SIPRUNPCD falla y no muestra el botón "Imprimir" en el registro del ciudadano. Sin esa opción solo es posible consultar la ficha en pantalla, impidiendo emitir el carnet.`,
+        mapping: `Busca a la persona por CI (Primary Key) en el padrón Excel de SIPRUNPCD y vuelca sus datos en la plantilla de Duplicidad para solicitar la habilitación remota.`,
+        headers: [`Col A1 (CI)`, `Col B1 (Nombre Completo)`, `Col C1 (Motivo)`, `Col X1 (Observación Técnica)`],
+        row: [`[CI_CIUDADANO]`, `[NOMBRE_COMPLETO]`, `DUPLICIDAD`, `Habilitar opción Imprimir en SIPRUNPCD`]
+      },
+      baja: {
+        tag: `MOLDE 02 · REVALORIZACIÓN DE GRADO`,
+        op: `Acción admin: DELETE registro antiguo`,
+        title: `Baja — Eliminación previa por cambio de porcentaje`,
+        desc: `Se utiliza cuando el porcentaje de discapacidad de la persona cambia (aumenta o disminuye) tras una nueva revalorización médica. Los administradores ejecutan un DELETE al registro anterior para que CODEPEDIS inserte los datos nuevos.`,
+        mapping: `Extrae la ficha vigente por CI y adjunta el motivo de Baja por revalorización, respetando la estructura de columnas exigida por el administrador central.`,
+        headers: [`Col A1 (Nombre Completo)`, `Col B1 (CI)`, `Col C1 (Motivo)`, `Col D1 (Flujo Posterior)`],
+        row: [`[NOMBRE_COMPLETO]`, `[CI_CIUDADANO]`, `BAJA POR REVALORIZACIÓN`, `Re-inserción (INSERT) tras DELETE`]
+      },
+      renovacion: {
+        tag: `MOLDE 03 · VIGENCIA DE CARNET`,
+        op: `Acción admin: UPDATE fecha de vencimiento`,
+        title: `Renovación — Actualización de fecha de vencimiento`,
+        desc: `Se aplica cuando el carnet de la persona con discapacidad ha vencido sin alterarse otros datos principales. Con este Excel, los administradores del SIPRUNPCD actualizan únicamente la nueva fecha de vencimiento.`,
+        mapping: `Toma el registro mediante CI y genera el bloque normalizado de renovación con la vigencia actualizada para su procesamiento centralizado.`,
+        headers: [`Col A1 (CI)`, `Col B1 (Motivo)`, `Col C1 (Fecha Vencimiento)`],
+        row: [`[CI_CIUDADANO]`, `RENOVACIÓN DE CARNET`, `[FECHA_VENCIMIENTO]`]
+      },
+      modificacion: {
+        tag: `MOLDE 04 · CORRECCIÓN DE CAMPOS`,
+        op: `Acción admin: UPDATE dato puntual`,
+        title: `Modificación — Corrección de datos erróneos o contacto`,
+        desc: `Se emplea cuando existe un error en la inserción original o cuando la persona solicita actualizar un dato específico, como un número de celular de contacto más confiable. Incluye un campo dedicado con el detalle exacto a corregir.`,
+        mapping: `Vincula por CI los datos del ciudadano junto al campo específico de detalle de corrección exigido por los administradores del sistema nacional.`,
+        headers: [`Col A1 (CI)`, `Col B1 (Nombre Completo)`, `Col C1 (Motivo)`, `Col D1 (Detalle a Corregir)`],
+        row: [`[CI_CIUDADANO]`, `[NOMBRE_COMPLETO]`, `MODIFICACIÓN`, `Actualizar campo específico (ej. celular)`]
+      }
+    };
+
+    const lessonsData = {
+      lag: {
+        badge: `RESTRICCIÓN LEGADA · SISTEMA DE 2009`,
+        title: `Latencia por exportación periódica de Excel en SIPRUNPCD`,
+        context: `El sistema nacional SIPRUNPCD está vigente desde 2009. Al tratarse de una plataforma heredada antigua, solo admite mantenimiento y soporte operativo sin posibilidad de integrar consultas en tiempo real desde CODEPEDIS.`,
+        impact: `El motor de certificaciones depende de la fecha del último Excel descargado: si se descargó el padrón ayer y una persona es registrada hoy, no figurará en la planilla hasta la siguiente exportación.`,
+        solution: `Se documentó claramente la ventana de actualización para los operadores y se estructuró el motor por CI (Primary Key) para que, en cuanto exista una nueva descarga, la emisión de PDF sea instantánea.`,
+        learning: `Diseñar soluciones prácticas y transparentes que se adapten a las limitaciones reales de los sistemas heredados sin prometer automatizaciones imposibles fuera de su alcance técnico.`
+      },
+      rbac: {
+        badge: `RESTRICCIÓN DE PERMISOS · SOLO INSERT`,
+        title: `Separación estricta de privilegios (INSERT local vs UPDATE/DELETE central)`,
+        context: `La arquitectura de permisos del SIPRUNPCD otorga a CODEPEDIS Potosí únicamente la facultad de insertar nuevos registros (operación INSERT).`,
+        impact: `Ante errores de tipeo, cambios de porcentaje de discapacidad, vencimientos de carnet o fallos en el botón de impresión, el personal local no puede resolver el caso directamente en la base de datos.`,
+        solution: `Se diseñó el generador automatizado de archivos Excel estructurados por tipo de solicitud (Duplicidad, Baja, Renovación y Modificación) para estandarizar el envío formal hacia los administradores centrales.`,
+        learning: `Comprender los flujos administrativos y de control de acceso antes de programar, diseñando herramientas que respeten los roles institucionales.`
+      },
+      schema: {
+        badge: `HETEROGENEIDAD DE ESQUEMAS · EXCEL`,
+        title: `Variabilidad posicional de columnas según trámite (A1 vs X1)`,
+        context: `Los administradores del SIPRUNPCD solicitan formatos de Excel diferentes para cada tipo de gestión: un mismo atributo como el nombre del ciudadano puede requerirse en la columna A1 en un trámite y en la columna X1 en otro.`,
+        impact: `Una plantilla única habría provocado rechazos o errores de carga en el nivel central, obligando al personal a copiar y reordenar columnas manualmente.`,
+        solution: `Se implementaron cuatro moldes diferenciados que extraen la información mediante variables identificadas por el CI y la posicionan automáticamente en las celdas exactas de cada formato.`,
+        learning: `La flexibilidad estructural en el mapeo de datos es indispensable cuando se interactúa con procesos externos rígidos.`
+      },
+      comms: {
+        badge: `COMUNICACIÓN Y ADOPCIÓN`,
+        title: `Traducción de ingeniería de software a lenguaje cotidiano`,
+        context: `Las herramientas se diseñaron para un uso cotidiano y claro, evitando tecnicismos como OCR, Primary Key, INSERT o despliegue para que resultaran sencillas desde el primer día.`,
+        impact: `Sin una interfaz simple y capacitación comprensible, las herramientas automatizadas corren el riesgo de ser subutilizadas o mal operadas.`,
+        solution: `Se diseñaron interfaces mínimas enfocadas en dos acciones claras (buscar y subir), se elaboraron comparaciones cotidianas en el glosario del informe y se capacitó presencialmente al personal.`,
+        learning: `El valor de un sistema informático en instituciones sociales se mide por su facilidad de adopción y por la claridad con la que el ingeniero acompaña al usuario.`
+      }
+    };
+
+    const glossaryItems = [
+      { term: `Sistema`, def: `Conjunto de programas que permiten realizar una tarea; recibe datos y devuelve resultados.` },
+      { term: `SIPRUNPCD`, def: `Sistema de Registro Único Nacional de Personas con Discapacidad, base oficial vigente en Bolivia desde 2009.` },
+      { term: `Base de datos`, def: `Lugar donde se guarda información ordenada, similar a un archivador con fichas.` },
+      { term: `Inserción de datos (INSERT)`, def: `Acción de agregar un registro nuevo a una base de datos, como añadir una ficha nueva.` },
+      { term: `Gestor documental`, def: `Aplicación que permite guardar, buscar y recuperar archivos de forma ordenada.` },
+      { term: `Servicios de Google`, def: `Herramientas gratuitas en internet (Drive, Sheets, Apps Script) usadas para alojar el gestor sin costo.` },
+      { term: `Autenticación`, def: `Verificación de identidad del usuario mediante correo y contraseña autorizados.` },
+      { term: `OCR (Reconocimiento Óptico de Caracteres)`, def: `Tecnología que lee texto dentro de fotos o escaneos para hacerlo buscable.` },
+      { term: `Primary key (clave primaria)`, def: `Dato único que identifica a un registro sin ambigüedad; en este sistema, el Carnet de Identidad (CI).` },
+      { term: `Variables`, def: `Etiquetas en programación que guardan un dato (como CI o grado) para usarlo en plantillas.` },
+      { term: `Condicional`, def: `Instrucción que toma una decisión automática según el dato ("si es grave o leve, redacta esto").` },
+      { term: `PDF`, def: `Formato de documento que conserva su diseño exacto para imprimir o compartir sin alteraciones.` },
+      { term: `Excel y Word`, def: `Herramientas ofimáticas para organizar datos en filas/columnas y redactar plantillas de documentos.` },
+      { term: `Automatización`, def: `Uso de programas para ejecutar tareas repetitivas de forma automática sin transcripción manual.` },
+      { term: `Despliegue (implementación)`, def: `Puesta en funcionamiento de un sistema para que los usuarios reales puedan utilizarlo.` },
+      { term: `Mantenimiento y Red`, def: `Cuidado preventivo de PCs y conexión entre equipos para compartir internet e impresoras.` },
+      { term: `Sistema operativo y Licencia`, def: `Programa principal de la PC (ej. Windows) y permiso legal de uso (gratuito vs. de pago).` }
+    ];
+
+    // --- State ---
+    const appState = {
+      theme: `light`,
+      certGrado: `grave`,
+      certSync: `ok`,
+      roadmapDone: []
+    };
+
+    // --- Navigation ---
+    function navigateToSection(sectionId, btnEl) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      const allBtns = document.querySelectorAll(`.nav-pill-btn`);
+      allBtns.forEach(function(b) { b.classList.remove(`active`); });
+      if (btnEl) btnEl.classList.add(`active`);
+    }
+
+    // --- Theme Toggle ---
+    function applyTheme(theme) {
+      appState.theme = theme === `dark` ? `dark` : `light`;
+      document.documentElement.setAttribute(`data-theme`, appState.theme);
+      const label = document.getElementById(`theme-label`);
+      const icon = document.getElementById(`theme-icon`);
+      if (label) {
+        label.textContent = appState.theme === `dark` ? `Modo claro` : `Modo oscuro`;
+      }
+      if (icon) {
+        icon.setAttribute(`data-lucide`, appState.theme === `dark` ? `sun` : `moon`);
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    function toggleTheme() {
+      const next = appState.theme === `dark` ? `light` : `dark`;
+      applyTheme(next);
+      persistState();
+    }
+
+    // --- Architecture Table Filter ---
+    function filterArchTable(category, btnEl) {
+      const buttons = document.querySelectorAll(`[data-arch]`);
+      buttons.forEach(function(b) { b.classList.remove(`is-selected`); });
+      if (btnEl) btnEl.classList.add(`is-selected`);
+
+      const rows = document.querySelectorAll(`#arch-table-body tr`);
+      rows.forEach(function(row) {
+        const rowCat = row.getAttribute(`data-cat`);
+        if (category === `all` || rowCat === category) {
+          row.style.display = ``;
+        } else {
+          row.style.display = `none`;
+        }
+      });
+    }
+
+    // --- OCR Flow Inspector ---
+    function selectOcrStep(index, btnEl) {
+      const step = ocrStepsData[index];
+      if (!step) return;
+
+      const nodes = document.querySelectorAll(`#ocr-node-buttons .flow-node`);
+      nodes.forEach(function(n) { n.classList.remove(`active`); });
+      if (btnEl) btnEl.classList.add(`active`);
+
+      const badge = document.getElementById(`ocr-badge`);
+      const layer = document.getElementById(`ocr-layer-tag`);
+      const title = document.getElementById(`ocr-title`);
+      const desc = document.getElementById(`ocr-desc`);
+      const plain = document.getElementById(`ocr-plain`);
+      const bullets = document.getElementById(`ocr-bullets`);
+
+      if (badge) badge.textContent = step.badge;
+      if (layer) layer.textContent = step.layer;
+      if (title) title.textContent = step.title;
+      if (desc) desc.textContent = step.desc;
+      if (plain) plain.textContent = step.plain;
+      if (bullets) {
+        bullets.innerHTML = step.bullets.map(function(item) {
+          return `<li>` + item + `</li>`;
+        }).join(``);
+      }
+    }
+
+    // --- Certificate Pipeline Simulator ---
+    function setCertSim(axis, value, btnEl) {
+      if (axis === `grado`) {
+        appState.certGrado = value;
+        const g1 = document.getElementById(`btn-grado-grave`);
+        const g2 = document.getElementById(`btn-grado-leve`);
+        if (g1) g1.classList.remove(`is-selected`);
+        if (g2) g2.classList.remove(`is-selected`);
+      } else if (axis === `sync`) {
+        appState.certSync = value;
+        const s1 = document.getElementById(`btn-sync-ok`);
+        const s2 = document.getElementById(`btn-sync-lag`);
+        if (s1) s1.classList.remove(`is-selected`);
+        if (s2) s2.classList.remove(`is-selected`);
+      }
+      if (btnEl) btnEl.classList.add(`is-selected`);
+      renderCertSimulation();
+    }
+
+    function renderCertSimulation() {
+      const paper = document.getElementById(`cert-paper-preview`);
+      const statusTag = document.getElementById(`cert-status-tag`);
+      const title = document.getElementById(`cert-preview-title`);
+      const body = document.getElementById(`cert-preview-body`);
+      const tags = document.getElementById(`cert-preview-tags`);
+      const pseudo = document.getElementById(`cert-pseudocode`);
+
+      if (!paper || !statusTag || !title || !body || !tags || !pseudo) return;
+
+      if (appState.certSync === `lag`) {
+        paper.classList.add(`is-blocked`);
+        statusTag.className = `tag tag-error`;
+        statusTag.textContent = `Registro no hallado en Excel vigente`;
+        title.textContent = `Dependencia de corte SIPRUNPCD — Sin registro local aún`;
+        body.innerHTML = `La búsqueda por <strong>CI: [IDENTIFICADOR_CI]</strong> no devuelve coincidencia porque la persona se registró hoy en SIPRUNPCD y el archivo Excel disponible corresponde a la descarga de ayer. La emisión del certificado queda pendiente hasta la próxima descarga periódica del padrón nacional.`;
+        tags.innerHTML = `<span class="tag tag-error">Limitación de sistema legado (2009)</span><span class="tag tag-info">Requiere nueva exportación Excel</span>`;
+      } else {
+        paper.classList.remove(`is-blocked`);
+        statusTag.className = `tag tag-success`;
+        statusTag.textContent = `Salida PDF lista`;
+        const isGrave = appState.certGrado === `grave`;
+        const gradeLabel = isGrave ? `GRAVE` : `LEVE`;
+        title.textContent = `Certificación de Registro — Grado ` + (isGrave ? `Grave` : `Leve`);
+        body.innerHTML = `Con base en los datos extraídos mediante la clave primaria <strong>CI: [IDENTIFICADOR_CI]</strong> desde la matriz Excel de SIPRUNPCD, la plantilla Word evalúa la condición de grado y redacta automáticamente la afirmación institucional correspondiente a <strong>discapacidad de grado ` + gradeLabel + `</strong>, convirtiendo la hoja resultante en PDF listo para impresión directa.`;
+        tags.innerHTML = `<span class="tag tag-success">Variables mapeadas por CI</span><span class="tag tag-info">Condicional Word: ` + gradeLabel + `</span>`;
+      }
+
+      pseudo.textContent = appState.certGrado === `grave`
+        ? `SI (registro[CI].grado == "GRAVE") ENTONCES\n  redactar_afirmacion("grado de discapacidad GRAVE vigente")  // ACTIVO\nSINO\n  redactar_afirmacion("grado de discapacidad LEVE vigente")`
+        : `SI (registro[CI].grado == "GRAVE") ENTONCES\n  redactar_afirmacion("grado de discapacidad GRAVE vigente")\nSINO\n  redactar_afirmacion("grado de discapacidad LEVE vigente")   // ACTIVO`;
+    }
+
+    // --- 4 Molds Explorer ---
+    function selectMold(key, btnEl) {
+      const mold = moldsData[key];
+      if (!mold) return;
+
+      const tabs = document.querySelectorAll(`[data-mold]`);
+      tabs.forEach(function(t) {
+        t.classList.remove(`is-selected`);
+        t.setAttribute(`aria-selected`, `false`);
+      });
+      if (btnEl) {
+        btnEl.classList.add(`is-selected`);
+        btnEl.setAttribute(`aria-selected`, `true`);
+      }
+
+      const tag = document.getElementById(`mold-tag`);
+      const op = document.getElementById(`mold-op`);
+      const title = document.getElementById(`mold-title`);
+      const desc = document.getElementById(`mold-desc`);
+      const mapping = document.getElementById(`mold-mapping`);
+      const thead = document.getElementById(`mold-sheet-head`);
+      const tbody = document.getElementById(`mold-sheet-body`);
+
+      if (tag) tag.textContent = mold.tag;
+      if (op) op.textContent = mold.op;
+      if (title) title.textContent = mold.title;
+      if (desc) desc.textContent = mold.desc;
+      if (mapping) mapping.textContent = mold.mapping;
+
+      if (thead) {
+        thead.innerHTML = mold.headers.map(function(h) {
+          return `<th>` + h + `</th>`;
+        }).join(``);
+      }
+      if (tbody) {
+        tbody.innerHTML = `<tr>` + mold.row.map(function(cell, idx) {
+          const highlightClass = (key === `renovacion` && idx === 3) || (key === `duplicidad` && idx === 1) || (key === `baja` && idx === 0) || (key === `modificacion` && idx === 3)
+            ? ` class="sheet-col-highlight"`
+            : ``;
+          return `<td` + highlightClass + `>` + cell + `</td>`;
+        }).join(``) + `</tr>`;
+      }
+    }
+
+    // --- Lessons & Constraints Dialog ---
+    function openLessonDialog(key) {
+      const item = lessonsData[key];
+      const dlg = document.getElementById(`lesson-dialog`);
+      if (!item || !dlg) return;
+
+      const badge = document.getElementById(`dialog-badge`);
+      const title = document.getElementById(`dialog-title`);
+      const ctx = document.getElementById(`dialog-context`);
+      const imp = document.getElementById(`dialog-impact`);
+      const sol = document.getElementById(`dialog-solution`);
+      const lrn = document.getElementById(`dialog-learning`);
+
+      if (badge) badge.textContent = item.badge;
+      if (title) title.textContent = item.title;
+      if (ctx) ctx.textContent = item.context;
+      if (imp) imp.textContent = item.impact;
+      if (sol) sol.textContent = item.solution;
+      if (lrn) lrn.textContent = item.learning;
+
+      if (typeof dlg.showModal === `function`) {
+        dlg.showModal();
+      } else {
+        dlg.setAttribute(`open`, `open`);
+      }
+    }
+
+    function closeLessonDialog() {
+      const dlg = document.getElementById(`lesson-dialog`);
+      if (!dlg) return;
+      if (typeof dlg.close === `function`) {
+        dlg.close();
+      } else {
+        dlg.removeAttribute(`open`);
+      }
+    }
+
+    // --- Roadmap Checklist ---
+    function toggleRoadmapItem(id, checked) {
+      const idx = appState.roadmapDone.indexOf(id);
+      if (checked && idx === -1) {
+        appState.roadmapDone.push(id);
+      } else if (!checked && idx !== -1) {
+        appState.roadmapDone.splice(idx, 1);
+      }
+      renderRoadmapUI();
+      persistState();
+    }
+
+    function renderRoadmapUI() {
+      const items = document.querySelectorAll(`#roadmap-list .roadmap-item`);
+      items.forEach(function(item) {
+        const id = item.getAttribute(`data-id`);
+        const cb = item.querySelector(`.roadmap-check`);
+        const isDone = appState.roadmapDone.indexOf(id) !== -1;
+        if (cb) cb.checked = isDone;
+        if (isDone) {
+          item.classList.add(`is-done`);
+        } else {
+          item.classList.remove(`is-done`);
+        }
+      });
+
+      const label = document.getElementById(`roadmap-progress-label`);
+      if (label) {
+        label.textContent = appState.roadmapDone.length + ` de ` + items.length + ` acciones verificadas`;
+      }
+    }
+
+    function resetRoadmapProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar reinicio`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar seguimiento`;
+      appState.roadmapDone = [];
+      renderRoadmapUI();
+      persistState();
+    }
+
+    // --- Glossary Search ---
+    function filterGlossary(query) {
+      const q = (query || ``).trim().toLowerCase();
+      const container = document.getElementById(`glossary-container`);
+      const emptyMsg = document.getElementById(`glossary-empty`);
+      if (!container) return;
+
+      const filtered = glossaryItems.filter(function(item) {
+        if (!q) return true;
+        return item.term.toLowerCase().indexOf(q) !== -1 || item.def.toLowerCase().indexOf(q) !== -1;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = ``;
+        if (emptyMsg) emptyMsg.style.display = `block`;
+      } else {
+        if (emptyMsg) emptyMsg.style.display = `none`;
+        container.innerHTML = filtered.map(function(item) {
+          return `<article class="glossary-card"><strong>` + item.term + `</strong><p class="muted" style="font-size: 0.875rem;">` + item.def + `</p></article>`;
+        }).join(``);
+      }
+    }
+
+    // --- Persistence via notebookAppApi ---
+    async function persistState() {
+      if (typeof window.notebookAppApi !== `undefined` && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            theme: appState.theme,
+            roadmapDone: appState.roadmapDone
+          });
+        } catch (err) {
+          // Graceful fallback if host rejects state
+        }
+      }
+    }
+
+    async function initApp() {
+      filterGlossary(``);
+      renderCertSimulation();
+
+      // Backdrop click closes dialog
+      const dlg = document.getElementById(`lesson-dialog`);
+      if (dlg) {
+        dlg.addEventListener(`click`, function(e) {
+          if (e.target === dlg) closeLessonDialog();
+        });
+      }
+
+      if (typeof window.notebookAppApi !== `undefined`) {
+        try {
+          if (typeof window.notebookAppApi.getAppState === `function`) {
+            const saved = await window.notebookAppApi.getAppState();
+            if (saved) {
+              if (saved.theme) applyTheme(saved.theme);
+              if (Array.isArray(saved.roadmapDone)) {
+                appState.roadmapDone = saved.roadmapDone.slice();
+              }
+            }
+          }
+        } catch (err) {
+          // Continue with defaults
+        }
+        renderRoadmapUI();
+        if (typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } else {
+        renderRoadmapUI();
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
