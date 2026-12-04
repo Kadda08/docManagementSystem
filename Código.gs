@@ -27,9 +27,7 @@ const CONFIG = {
   // CORREOS PERMITIDOS
   // ========================================================
   ALLOWED_USERS: [
-    'zu.joel@gmail.com',
-    'adaportich@gmail.com',
-    'lo0ky.448@gmail.com'
+    'pepe@hotmail.com'
   ],
 
 
@@ -37,14 +35,14 @@ const CONFIG = {
   // ID DE LA CARPETA PRINCIPAL DE GOOGLE DRIVE
   // ========================================================
 
-  FOLDER_ID: '1vyElmafAN0boahlM7My-wCW-k5oqGgJH',
+  FOLDER_ID: '****',
 
 
   // ========================================================
   // MODELO GEMINI
   // ========================================================
 
-  GEMINI_MODEL: 'gemini-3.7-flash',
+  GEMINI_MODEL: 'gem-flash',
 
 
   // ========================================================
